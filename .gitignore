@@ -1,0 +1,4 @@
+/target
+/dist
+/assets/*.ico
+/assets/*.png

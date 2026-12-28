@@ -1,0 +1,62 @@
+name: Build LeShot
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test
+      - name: Build release
+        run: cargo build --release
+      - name: Paket pemasang
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/LeShot.exe dist/LeShot-Setup-0.1.0.exe
+          $h = (Get-FileHash dist/LeShot-Setup-0.1.0.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  LeShot-Setup-0.1.0.exe" | Out-File -Encoding ascii dist/SHA256SUMS.txt
+          Get-Item dist/LeShot-Setup-0.1.0.exe | Select-Object Name, Length
+          Get-Content dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LeShot-Setup-0.1.0
+          path: |
+            dist/LeShot-Setup-0.1.0.exe
+            dist/SHA256SUMS.txt
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: LeShot 0.1.0
+          body: |
+            ## LeShot 0.1.0
+
+            LeShot adalah aplikasi tangkapan layar untuk Windows 10 dan Windows 11. Tekan **Win + Shift + S**, pilih area layar, tambahkan tanda atau tulisan, samarkan bagian tertentu dengan alat Sensor, lalu salin atau simpan hasilnya sebagai gambar.
+
+            ### Cara memasang
+
+            1. Unduh berkas **LeShot-Setup-0.1.0.exe** di bawah ini.
+            2. Klik dua kali berkas tersebut. LeShot akan dipasang untuk akun Windows Anda dan langsung aktif. Hak administrator tidak diperlukan.
+            3. Tekan **Win + Shift + S** untuk mulai mengambil tangkapan layar.
+
+            Pengaturan tersedia di menu Start dengan nama **LeShot Pengaturan**. LeShot dapat dihapus melalui daftar aplikasi pada pengaturan Windows.
+
+            ### Catatan
+
+            Berkas ini belum ditandatangani secara digital, sehingga Windows SmartScreen dapat menampilkan peringatan saat pertama kali dijalankan. Pastikan berkas diunduh dari halaman rilis resmi ini, lalu pilih **Informasi selengkapnya** dan **Tetap jalankan** untuk melanjutkan.
+
+            LeShot menggunakan bagian kode dari proyek WinRust berdasarkan lisensi MIT OR Apache-2.0. Keterangan lengkap tersedia pada berkas `NOTICE`, `LICENSE-MIT`, dan `LICENSE-APACHE` di repositori ini.
+          files: |
+            dist/LeShot-Setup-0.1.0.exe
+            dist/SHA256SUMS.txt

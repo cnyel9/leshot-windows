@@ -1,0 +1,31 @@
+LeShot
+Copyright 2026 Levv
+
+Modul tangkapan layar LeShot diambil dan diubah dari WinRust:
+  Proyek: HuhDept/WinRust
+  Commit: 2f8823a0e900e64c2d295ff2504c4416e36c9b4d
+  Lisensi: MIT OR Apache-2.0
+  Copyright upstream: 2026 Lemxy (lihat LICENSE-MIT)
+
+Path upstream yang diambil:
+  plugins/topbar/src/clip.rs
+  plugins/topbar/src/clip/**
+  plugins/topbar/src/shot/auto_copy.rs
+  plugins/topbar/src/shot/capture.rs
+  plugins/topbar/src/shot/editor.rs
+  plugins/topbar/src/shot/notice.rs (konsep, ditulis ulang mandiri)
+  plugins/topbar/src/snip.rs
+  plugins/topbar/src/shotcfg.rs
+  common/src (subset style, msg, frames, files, launch, proc, shortcuts, makro t!/tf!)
+
+Perubahan LeShot:
+  - Shell, bilah tugas, dan bilah atas WinRust dibuang. LeShot berjalan tanpa ikon area sistem.
+  - Mode video dan perekaman dipotong. Unggahan ke layanan pihak ketiga dibuang.
+  - Fitur pengenalan teks (OCR) dibuang.
+  - Pemberitahuan diganti pemberitahuan mandiri. Label antarmuka diterjemahkan ke Bahasa Indonesia.
+  - Bilah alat disederhanakan menjadi alat yang penting saja, dengan tombol Salin dan Simpan berlabel jelas.
+  - Alat Sensor memakai Blur mosaik dari piksel asli WinRust.
+  - Kenyamanan tambahan: mengingat alat, warna, dan ketebalan terakhir; Enter untuk menyalin; klik dua kali area untuk menyalin; label ukuran area; kaca pembesar saat memilih area.
+  - Ikon, nama, dan identitas LeShot adalah milik LeShot, bukan merek WinRust.
+
+Pemasangan per pengguna, jalan otomatis saat Windows dimulai, pintasan Win+Shift+S, pengaturan, dan penghapusan aplikasi adalah kode LeShot.
